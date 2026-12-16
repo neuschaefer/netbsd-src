@@ -1096,8 +1096,8 @@ synopsis()
 Usage: ${progname} [-EnoPRrUux] [-a ARCH] [-B BID] [-C EXTRAS]
                 [-c COMPILER] [-D DEST] [-j NJOB] [-M MOBJ] [-m MACH]
                 [-N NOISY] [-O OOBJ] [-R RELEASE] [-S SEED] [-T TOOLS]
-                [-V VAR=[VALUE]] [-w WRAPPER] [-X X11SRC]
-                [-Z VAR]
+                [-V VAR=[VALUE]] [-w WRAPPER] [-W COMPILEWRAP]
+                [-X X11SRC] [-Z VAR]
                 OPERATION ...
        ${progname} ( -h | -? )
 
@@ -1212,6 +1212,7 @@ help()
     -V VAR=[VALUE] Set variable VAR=VALUE.
     -w WRAPPER     Create ${toolprefix}make script as WRAPPER.
                    [Default: \${TOOLDIR}/bin/${toolprefix}make-\${MACHINE}]
+    -W COMPILEWRAP Set COMPILE_WRAP=COMPILEWRAP
     -X X11SRC      Set X11SRCDIR=X11SRC.  [Default: /usr/xsrc]
     -x             Set MKX11=yes; build X11 from X11SRCDIR.
     -Z VAR         Unset ("zap") variable VAR.
@@ -1235,7 +1236,7 @@ usage()
 
 parseoptions()
 {
-	opts=a:B:C:c:D:Ehj:M:m:N:nO:oPR:rS:T:UuV:w:X:xZ:
+	opts=a:B:C:c:D:Ehj:M:m:N:nO:oPR:rS:T:UuV:w:W:X:xZ:
 	opt_a=false
 	opt_m=false
 	local did_show_info=false
@@ -1428,6 +1429,13 @@ parseoptions()
 			eval ${optargcmd}
 			resolvepath OPTARG
 			makewrapper="${OPTARG}"
+			;;
+
+		-W)
+			eval ${optargcmd}
+			COMPILE_WRAP="${OPTARG}"
+			export COMPILE_WRAP
+			setmakeenv COMPILE_WRAP "${COMPILE_WRAP}"
 			;;
 
 		-X)

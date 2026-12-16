@@ -302,6 +302,13 @@ Expect the exact semantics of this variable to change in the short
 term as parts of the cross-compile framework continue to be cleaned up.
 .DFLTu
 .
+.It Sy COMPILE_WRAP
+If defined, this variable specifies a command that is prepended to invocations
+of the C and C++ compilers during system builds.
+.Sy ccache
+is a good candidate for this.
+.DFLTu
+.
 .It Sy INSTALLBOOT_BOARDS
 A list of
 .Sy evbarm
