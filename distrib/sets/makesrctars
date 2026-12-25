@@ -84,7 +84,7 @@ makeset()
 	# Gets rid of any obj dirs and things below it. Also skip
 	# .hg or .git repositories (if we got the source via git
 	# or mercurial)
-	printf "obj\n./.git\n./.hg\n" > "${intmp}"
+	printf "obj*\n./.git\n./.hg\n" > "${intmp}"
 	egrep="$*"
 	if [ "${egrep}" = "" ]; then
 		egrep='.'
