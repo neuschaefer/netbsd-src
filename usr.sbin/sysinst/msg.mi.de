@@ -506,7 +506,7 @@ mehrere Optionen.
 Für FTP oder NFS müssen Sie mit einem Netzwerk verbunden sein und
 Zugriff auf die entsprechenden Server haben.
 
-Insgesamt %d Pakete ausgewählt, %d installiert. Nächstes Set: %s.
+Insgesamt %d Pakete ausgewählt, %d installiert. Nächstes Paket: %s.
 
 }
 
@@ -930,7 +930,7 @@ message set_games
 {Spiele}
 
 message set_gpufw
-{Graphics driver firmware}
+{Firmware für Grafiktreiber}
 
 message set_man_pages
 {Handbuchseiten (man pages)}
@@ -954,7 +954,7 @@ message set_text_tools
 {Textverarbeitung}
 
 message set_X11
-{X11-Sets}
+{X11-Pakete}
 
 message set_X11_base
 {X11 Basis und Clients}
