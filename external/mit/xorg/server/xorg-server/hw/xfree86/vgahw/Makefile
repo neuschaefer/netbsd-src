@@ -26,6 +26,11 @@ CPPFLAGS+=	-I${X11SRCDIR.xorg-server}/hw/xfree86/vgahw \
 		-I${X11SRCDIR.xorg-server}/hw/xfree86/i2c \
 		-I${X11SRCDIR.xorg-server}/../include
 
+.if ${MACHINE_ARCH} == "alpha"
+# PCI/VGA access on Alpha can't work without byte/word extension
+CPUFLAGS+=	-mbwx
+.endif
+
 .include <bsd.x11.mk>
 LIBDIR=	${XMODULEDIR}
 .include <bsd.lib.mk>

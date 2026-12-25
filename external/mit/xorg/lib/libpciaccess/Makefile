@@ -41,6 +41,9 @@ CPPFLAGS+=	-DAVOID_DEVICE_ENABLE
 .if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
 CPPFLAGS+=	-DHAVE_MTRR
 LIBDPLIBS+=	${XORG_MACHINE_ARCH:U${MACHINE_ARCH}} ${NETBSDSRCDIR}/lib/libarch
+.elif ${MACHINE_ARCH} == "alpha"
+# PCI/VGA access on Alpha can't work without byte/word extension
+CPUFLAGS+=	-mbwx
 .endif
 
 .include <bsd.x11.mk>
