@@ -622,6 +622,7 @@ static paddr_t
 __C(CHIP,_io_mmap)(void *v, bus_addr_t addr, off_t off, int prot, int flags)
 {
 
+	printf("in sys/arch/alpha/pci/pci_swiz_bus_io_chipdep.c: mmap\n");
 	/* Not supported for I/O space. */
 	return (-1);
 }
