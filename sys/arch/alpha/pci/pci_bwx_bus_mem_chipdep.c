@@ -515,7 +515,11 @@ __C(CHIP,_mem_mmap)(
 	int flags)
 {
 
-	return (alpha_btop(CHIP_MEM_SYS_START(v) + addr + off));
+	u_int64_t phys = CHIP_MEM_SYS_START(v) + addr + off;
+	phys &= 0x0fffffffffful;
+	phys |= 0x80000000000ul;
+	printf("mem_mmap(%p, %#lx, %#lx) -> %#lx\n", v, addr, off, phys);
+	return (alpha_btop(phys));
 }
 
 static inline void

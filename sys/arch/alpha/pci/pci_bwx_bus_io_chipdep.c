@@ -544,8 +544,11 @@ __C(CHIP,_io_mmap)(
 	int flags)
 {
 
-	/* Not supported for I/O space. */
-	return (-1);
+	u_int64_t phys = CHIP_IO_SYS_START(v) + addr + off;
+	phys &= 0x0fffffffffful;
+	phys |= 0x80000000000ul;
+	printf("io_mmap(%p, %#lx, %#lx) -> %#lx\n", v, addr, off, phys);
+	return (alpha_btop(phys));
 }
 
 static inline void

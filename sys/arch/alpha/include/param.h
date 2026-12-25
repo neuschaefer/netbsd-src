@@ -57,6 +57,9 @@
 #define ALPHA_PGSHIFT	13
 #endif
 
+/* at this offset we mmap() the PCI IO range in display drivers */
+#define PCI_MAGIC_IO_RANGE    0x123400000000
+
 /*
  * Compiler assumes 16 byte stack alignment, per recommendation of
  * Alpha Architecture Handbook.
